@@ -1,0 +1,33 @@
+# SIBEKEN - Blueprint Render.yaml
+services:
+  - type: web
+    name: sibeken-demo
+    runtime: php
+    # Render mendeteksi public/index.php secara otomatis jika Laravel
+    # Namun, kita tambahkan buildCommand yang baru dibuat
+    buildCommand: chmod +x build.sh && ./build.sh
+    startCommand: apachectl -D FOREGROUND
+    envVars:
+      - key: APP_NAME
+        value: "SIBEKEN Demo"
+      - key: APP_ENV
+        value: production
+      - key: APP_DEBUG
+        value: false
+      - key: APP_KEY
+        generateValue: true
+      - key: APP_URL
+        fromContext: instance_url
+      - key: DB_CONNECTION
+        value: sqlite
+      - key: DB_DATABASE
+        value: database/database.sqlite
+      - key: SESSION_DRIVER
+        value: cookie
+      - key: CACHE_STORE
+        value: file
+      - key: LOG_CHANNEL
+        value: errorlog
+      # PHP Version
+      - key: PHP_VERSION
+        value: 8.2
