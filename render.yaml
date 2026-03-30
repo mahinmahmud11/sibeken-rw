@@ -1,12 +1,9 @@
-# SIBEKEN - Blueprint Render.yaml
+# SIBEKEN - Blueprint Render.yaml (Docker Mode)
 services:
   - type: web
     name: sibeken-demo
-    runtime: php
-    # Render mendeteksi public/index.php secara otomatis jika Laravel
-    # Namun, kita tambahkan buildCommand yang baru dibuat
-    buildCommand: chmod +x build.sh && ./build.sh
-    startCommand: apachectl -D FOREGROUND
+    runtime: docker # GUNAKAN DOCKER UNTUK PHP
+    plan: free      # Gunakan plan gratis
     envVars:
       - key: APP_NAME
         value: "SIBEKEN Demo"
@@ -16,8 +13,9 @@ services:
         value: false
       - key: APP_KEY
         generateValue: true
-      - key: APP_URL
-        fromContext: instance_url
+      # APP_URL sekarang opsional di Laravel modern jika dipercaya,
+      # tapi kita bisa set manual di dashboard nantinya atau biarkan kosong.
+      # Render menyuntikkan RENDER_EXTERNAL_URL secara otomatis.
       - key: DB_CONNECTION
         value: sqlite
       - key: DB_DATABASE
@@ -28,6 +26,3 @@ services:
         value: file
       - key: LOG_CHANNEL
         value: errorlog
-      # PHP Version
-      - key: PHP_VERSION
-        value: 8.2

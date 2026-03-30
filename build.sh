@@ -1,32 +1,20 @@
 #!/usr/bin/env bash
-# SIBEKEN - Skrip Build Render
+# SIBEKEN - Docker Start Script
 
-# Berhenti jika ada error
-set -o errexit
+# 1. Pastikan folder database ada dan file sqlite terbaca
+mkdir -p /var/www/html/database
+touch /var/www/html/database/database.sqlite
 
-# 1. Instalasi dependensi PHP (tanpa dev)
-echo "📦 Menginstal dependensi PHP..."
-composer install --no-dev --no-interaction --prefer-dist --optimize-autoloader
-
-# 2. Instalasi dan build aset frontend
-echo "🎨 Membangun aset frontend dengan Vite..."
-npm install
-npm run build
-
-# 3. Persiapan Database SQLite
-echo "🗄️ Menyiapkan database SQLite..."
-# Buat file database jika belum ada
-mkdir -p database
-touch database/database.sqlite
-
-# 4. Melakukan migrasi dan seeding (Bersih setiap deploy untuk demo)
+# 2. Jalankan migrasi dan seeding (Demo Fresh)
 echo "🚀 Menjalankan migrasi dan seeding..."
-php artisan migrate:fresh --seed --force
+php /var/www/html/artisan migrate:fresh --seed --force
 
-# 5. Optimasi Cache Laravel
+# 3. Optimasi Cache Laravel
 echo "⚡ Mengoptimalkan cache aplikasi..."
-php artisan config:cache
-php artisan route:cache
-php artisan view:cache
+php /var/www/html/artisan config:cache
+php /var/www/html/artisan route:cache
+php /var/www/html/artisan view:cache
 
-echo "✅ Build selesai!"
+# 4. Jalankan Apache di foreground
+echo "✅ Siap meluncur! Memulai Apache..."
+apache2-foreground

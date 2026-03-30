@@ -1,33 +1,30 @@
-# Panduan Deployment SIBEKEN ke Render.com
+# Panduan Deployment SIBEKEN ke Render.com (DOCKER MODE)
 
-Ikuti langkah-langkah di bawah ini untuk meng-online-kan aplikasi demo SIBEKEN Anda secara gratis.
+Sekarang kita menggunakan **Docker** guna menjamin kompatibilitas penuh dengan PHP 8.2 dan ekstensi Laravel lainnya di Render.
 
 ## 1. Persiapan Repositori GitHub
-1. Buat repositori baru di GitHub (misal: `sibeken-rw`).
-2. Di terminal lokal Anda, jalankan perintah:
+1. Pastikan file baru (`Dockerfile`, `docker/apache.conf`, dan `render.yaml` yang diperbarui) sudah ada.
+2. Di terminal Anda, jalankan perintah:
    ```bash
-   git init
    git add .
-   git commit -m "Siap di-deploy ke Render"
-   git branch -M main
-   git remote add origin https://github.com/USERNAME/NAMA-REPO.git
-   git push -u origin main
+   git commit -m "Beralih ke Docker Mode untuk Render"
+   git push origin main
    ```
 
 ## 2. Setup di Dashboard Render
 1. Login ke [dashboard.render.com](https://dashboard.render.com).
 2. Klik tombol **New +** dan pilih **Blueprint**.
-3. Hubungkan akun GitHub Anda dan pilih repositori `sibeken-rw`.
-4. Render akan otomatis mendeteksi file `render.yaml`.
-5. Klik **Approve** untuk memulai deployment.
+3. Pilih repositori `sibeken-rw`.
+4. Render akan mendeteksi file `render.yaml` dan melihat `runtime: docker`.
+5. Klik **Apply** atau **Approve**.
 
 ## 3. Menunggu Proses Build
-- Render akan menjalankan skrip `build.sh`.
-- Proses ini memakan waktu sekitar 3-5 menit (instalasi PHP, NPM, dan migrasi database).
+- Render akan membangun container image dari `Dockerfile`.
+- Ini memakan waktu sekitar 5-8 menit (lebih lama dari native tapi jauh lebih stabil).
 - Setelah selesai, status akan berubah menjadi **Live**.
 
 ## 4. Akun Login Demo
-Gunakan kredensial berikut untuk mencoba aplikasi:
+Gunakan kredensial berikut:
 
 **Administrator**:
 - Email: `admin@sibeken.com`
@@ -39,5 +36,5 @@ Gunakan kredensial berikut untuk mencoba aplikasi:
 
 ---
 
-> [!NOTE]
-> **Penting**: Karena menggunakan *Free Tier*, aplikasi akan masuk ke mode "sleep" jika tidak ada pengunjung dalam 15 menit. Saat diakses kembali, mungkin butuh waktu ~30 detik untuk bangun kembali.
+> [!TIP]
+> **Pecahkan Masalah**: Jika validasi `render.yaml` tetap gagal, pastikan Anda menghapus instansi layanan lama di dashboard Render (jika ada) dan buat baru melalui menu "Blueprint".
